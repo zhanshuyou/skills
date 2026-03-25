@@ -8,9 +8,9 @@ This is a collection of reusable AI agent skills. Each skill lives in its own to
 
 ## Architecture
 
-### ai-code-review
+### cross-review
 
-Runs automated code reviews using external AI CLI tools (Claude Code, Codex, Gemini CLI, OpenCode).
+Cross-reviews code changes with multiple AI agents (Claude Code, Codex, Gemini CLI, OpenCode).
 
 - **`scripts/detect_tools.py`** — Detects which AI CLI tools are installed. Run with `--json` for machine-readable output.
 - **`scripts/run_review.py`** — Main entry point. Takes a diff file, builds a review prompt with configurable focus areas, invokes one or more AI tools, and produces a Markdown or JSON report.
@@ -24,23 +24,23 @@ Tools are invoked differently: Claude uses `-p` flag with stdin for diff; Codex 
 
 ```bash
 # Detect available AI CLI tools
-python3 ai-code-review/scripts/detect_tools.py
-python3 ai-code-review/scripts/detect_tools.py --json
+python3 cross-review/scripts/detect_tools.py
+python3 cross-review/scripts/detect_tools.py --json
 
 # Run review with a single tool
-python3 ai-code-review/scripts/run_review.py --tool claude --diff <patch-file>
+python3 cross-review/scripts/run_review.py --tool claude --diff <patch-file>
 
 # Run review with all available tools
-python3 ai-code-review/scripts/run_review.py --all --diff <patch-file> --output <output-file>
+python3 cross-review/scripts/run_review.py --all --diff <patch-file> --output <output-file>
 
 # Specify focus areas (default: security,performance,logic,style)
-python3 ai-code-review/scripts/run_review.py --tool claude --diff <patch-file> --focus security,architecture
+python3 cross-review/scripts/run_review.py --tool claude --diff <patch-file> --focus security,architecture
 
 # Include project context
-python3 ai-code-review/scripts/run_review.py --tool claude --diff <patch-file> --context README.md
+python3 cross-review/scripts/run_review.py --tool claude --diff <patch-file> --context README.md
 
 # JSON output
-python3 ai-code-review/scripts/run_review.py --tool claude --diff <patch-file> --json
+python3 cross-review/scripts/run_review.py --tool claude --diff <patch-file> --json
 ```
 
 ## Conventions
